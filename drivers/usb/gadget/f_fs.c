@@ -871,7 +871,6 @@ static void ffs_user_copy_worker(struct work_struct *work)
 		unuse_mm(io_data->mm);
 	}
 	aio_complete(io_data->kiocb, ret, ret);
-	io_data->kiocb->private = NULL;
 	usb_ep_free_request(io_data->ep, io_data->req);
 	if (io_data->read)
 		kfree(io_data->iovec);
