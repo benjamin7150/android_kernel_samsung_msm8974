@@ -195,7 +195,7 @@ static const struct inode_operations bpf_dir_iops = {
 	.unlink		= simple_unlink,
 };
 
-
+/* Not yet exported by fs/namei.c in this tree. */
 static void done_path_create(struct path *path, struct dentry *dentry)
 {
 	dput(dentry);
