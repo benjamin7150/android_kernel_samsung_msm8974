@@ -38,9 +38,9 @@
 #define SO_BINDTODEVICE	25
 
 /* Socket filtering */
-#define SO_ATTACH_FILTER	26
-#define SO_DETACH_FILTER	27
-#define SO_GET_FILTER SO_ATTACH_FILTER
+#define SO_ATTACH_FILTER        26
+#define SO_DETACH_FILTER        27
+#define SO_GET_FILTER		SO_ATTACH_FILTER
 
 #define SO_PEERNAME		28
 #define SO_TIMESTAMP		29
@@ -70,7 +70,6 @@
 /* Instruct lower device to use last 4-bytes of skb data as FCS */
 #define SO_NOFCS		43
 
-#define SO_LOCK_FILTER          44
-#define SO_MAX_PACING_RATE	45
+#define SO_MAX_PACING_RATE	44
 
 #endif /* __ASM_AVR32_SOCKET_H */
