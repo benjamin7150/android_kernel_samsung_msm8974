@@ -106,6 +106,7 @@
 #include <net/route.h>
 #include <net/checksum.h>
 #include <net/xfrm.h>
+#include <linux/bpf-cgroup.h>
 #include <trace/events/udp.h>
 #include "udp_impl.h"
 
