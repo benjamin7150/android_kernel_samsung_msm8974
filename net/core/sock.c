@@ -1092,16 +1092,6 @@ int sock_getsockopt(struct socket *sock, int level, int optname,
                v.val64 = sock_gen_cookie(sk);
                break;
 
-	case SO_LOCK_FILTER:
-		v.val = sock_flag(sk, SOCK_FILTER_LOCKED);
-		break;
-
-	case SO_GET_FILTER:
-		len = sk_get_filter(sk, (struct sock_filter __user *)optval, len);
-		if (len < 0)
-			return len;
-
-		goto lenout;
 	default:
 		return -ENOPROTOOPT;
 	}
