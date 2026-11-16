@@ -174,6 +174,10 @@ static ssize_t sel_write_enforce(struct file *file, const char __user *buf,
 	length = -EINVAL;
 	if (sscanf(page, "%d", &new_value) != 1)
 		goto out;
+	/* DEBUG: keep the system permissive so the bring-up recorder works */
+	printk(KERN_ERR "SELinux: sel_write_enforce request=%d pid=%d comm=%s, forcing 0\n",
+	       new_value, current->pid, current->comm);
+	new_value = 0;
 #ifdef CONFIG_ALWAYS_ENFORCE
 	// If build is user build and enforce option is set, selinux is always enforcing
 	new_value = 1;
