@@ -1255,7 +1255,8 @@ static inline size_t inet_nlmsg_size(void)
 	       + nla_total_size(4) /* IFA_ADDRESS */
 	       + nla_total_size(4) /* IFA_LOCAL */
 	       + nla_total_size(4) /* IFA_BROADCAST */
-	       + nla_total_size(IFNAMSIZ); /* IFA_LABEL */
+	       + nla_total_size(IFNAMSIZ) /* IFA_LABEL */
+	       + nla_total_size(sizeof(__u32)); /* IFA_FLAGS */
 }
 
 static int inet_fill_ifaddr(struct sk_buff *skb, struct in_ifaddr *ifa,
@@ -1286,6 +1287,10 @@ static int inet_fill_ifaddr(struct sk_buff *skb, struct in_ifaddr *ifa,
 
 	if (ifa->ifa_label[0])
 		NLA_PUT_STRING(skb, IFA_LABEL, ifa->ifa_label);
+
+	/* Android 16's RtNetlinkAddressMessage parser requires IFA_FLAGS even
+	 * when the 8-bit ifa_flags field is sufficient.  Always emit it. */
+	NLA_PUT_U32(skb, IFA_FLAGS, ifa->ifa_flags|IFA_F_PERMANENT);
 
 	return nlmsg_end(skb, nlh);
 
