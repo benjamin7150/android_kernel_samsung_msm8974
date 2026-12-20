@@ -4129,7 +4129,6 @@ static int cgroup_rmdir(struct inode *unused_dir, struct dentry *dentry)
 	int ret;
 
 	/* the vfs holds both inode->i_mutex already */
-again:
 	mutex_lock(&cgroup_mutex);
 	if (!cgroup_css_sets_empty(cgrp)) {
 		mutex_unlock(&cgroup_mutex);
@@ -4173,16 +4172,17 @@ again:
 	if (!cgroup_clear_css_refs(cgrp)) {
 		mutex_unlock(&cgroup_mutex);
 		/*
-		 * Because someone may call cgroup_wakeup_rmdir_waiter() before
-		 * prepare_to_wait(), we need to check this flag.
+		 * Some subsystems (notably memcg on this old kernel) can keep a
+		 * css reference after pre_destroy(), which makes the wait below
+		 * sleep forever.  Give transient references a short window to go
+		 * away, then fail the rmdir so init can keep reaping children and
+		 * restarting services instead of wedging.
 		 */
 		if (test_bit(CGRP_WAIT_ON_RMDIR, &cgrp->flags))
-			schedule();
+			schedule_timeout(HZ / 10);
 		finish_wait(&cgroup_rmdir_waitq, &wait);
 		clear_bit(CGRP_WAIT_ON_RMDIR, &cgrp->flags);
-		if (signal_pending(current))
-			return -EINTR;
-		goto again;
+		return -EBUSY;
 	}
 	/* NO css_tryget() can success after here. */
 	finish_wait(&cgroup_rmdir_waitq, &wait);
