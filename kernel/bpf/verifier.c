@@ -3868,7 +3868,12 @@ static int fixup_bpf_calls(struct bpf_verifier_env *env)
 
 		if (ebpf_jit_enabled() && insn->imm == BPF_FUNC_map_lookup_elem) {
 			map_ptr = env->insn_aux_data[i + delta].map_ptr;
-			if (!map_ptr->ops->map_gen_lookup)
+			/* This verifier only records map_ptr for tail calls and
+			 * socket lookups.  For map_lookup_elem it is NULL, so
+			 * fall back to the helper call instead of dereferencing
+			 * it (kernel NULL pointer dereference at 0x44).
+			 */
+			if (!map_ptr || !map_ptr->ops->map_gen_lookup)
 				goto patch_call_imm;
 
 			cnt = map_ptr->ops->map_gen_lookup(map_ptr, insn_buf);
