@@ -451,6 +451,10 @@ static void migrate_to_reboot_cpu(void)
  */
 void kernel_restart(char *cmd)
 {
+	pr_err("KINIT reboot: pid=%d comm=%s parent=%s ra=%pS cmd=%s\n",
+	       current->pid, current->comm,
+	       current->parent ? current->parent->comm : "?",
+	       __builtin_return_address(0), cmd ? cmd : "(null)");
 #ifdef CONFIG_RESTART_REASON_SEC_PARAM
 	sec_param_restart_reason(cmd);
 #endif

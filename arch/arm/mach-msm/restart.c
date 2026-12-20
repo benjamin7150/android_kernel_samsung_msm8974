@@ -457,6 +457,8 @@ static void msm_restart_prepare(const char *cmd)
 
 void msm_restart(char mode, const char *cmd)
 {
+	pr_err("KINIT msm_restart: mode=%d pid=%d comm=%s\n",
+	       (int)mode, current->pid, current->comm);
 	printk(KERN_NOTICE "%s: Going down for restart now\n", __func__);
 
 	msm_restart_prepare(cmd);
