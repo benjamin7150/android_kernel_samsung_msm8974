@@ -106,6 +106,8 @@ static inline struct new_utsname *utsname(void)
 #ifdef CONFIG_ANDROID_TREBLE_BYPASS_KERNEL_VERSION_CHECKS
 	if (!strcmp(current->comm, "system_server") ||
             !strcmp(current->comm, "zygote") ||
+            !strcmp(current->comm, "zygote64") ||
+            !strcmp(current->comm, "main") ||
 	    !strcmp(current->comm, "bpfloader") ||
             !strcmp(current->comm, "perfetto") ||
             !strcmp(current->comm, "init"))
