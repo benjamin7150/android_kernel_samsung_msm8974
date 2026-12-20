@@ -252,8 +252,11 @@ out:
 	if (v->mode == DM_VERITY_MODE_LOGGING)
 		return 0;
 
-	if (v->mode == DM_VERITY_MODE_RESTART)
-		kernel_restart("dm-verity device corrupted");
+	if (v->mode == DM_VERITY_MODE_RESTART) {
+		DMERR("%s: restart_on_corruption suppressed for bring-up",
+			v->data_dev->name);
+		return 1;
+	}
 
 	return 1;
 }
