@@ -1026,6 +1026,9 @@ static int verity_ctr(struct dm_target *ti, unsigned argc, char **argv)
 		goto bad;
 	}
 
+	DMINFO("loaded v%u: data_blocks=%llu hash_blocks=%llu mode=%d",
+		v->version, (unsigned long long)v->data_blocks,
+		(unsigned long long)v->hash_blocks, v->mode);
 	return 0;
 
 bad:
